@@ -3,160 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arya Singh | Digital Design & Verification</title>
-<meta name="description" content="ECE graduate building Verilog HDL projects and learning SystemVerilog and UVM.">
+<title>Arya Singh | Aspiring DV / RTL Design Engineer</title>
+<meta name="description" content="Active learner of SystemVerilog and UVM. Aspiring Design Verification or RTL Design engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000; --panel:#0a0a0a; --line:#26262b; --text:#ececf0; --muted:#9a9aa6;
-  --accent:#ffb547; --done:#6fd6a0; --prog:#ffb547; --plan:#7aa7ff;
-  --head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
-  --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  --text:#f4f4f6; --muted:#aab0bd; --sig:#4fd1ff;
+  --head:"Sora","Segoe UI",Arial,sans-serif;
+  --body:"Hanken Grotesk","Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body)}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
-nav{position:sticky;top:0;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);z-index:5}
-nav .wrap{display:flex;gap:1.5rem;padding-top:.9rem;padding-bottom:.9rem;overflow-x:auto}
-nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:.95rem}
-nav a:hover{color:var(--text)}
-header{padding:4.5rem 0 2.5rem}
-.id{display:flex;gap:1.75rem;align-items:center;flex-wrap:wrap}
-.avatar{width:132px;height:132px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);object-fit:cover}
-h1{font:700 clamp(2.4rem,7vw,3.8rem)/1.05 var(--head);margin:0 0 .5rem;letter-spacing:-.02em}
-.tag{color:var(--muted);margin:0;max-width:34ch}
-.now{margin:2rem 0 0;padding:1rem 1.25rem;border-left:3px solid var(--accent);background:var(--panel)}
-.now p{margin:0}
-.wave{margin-top:2.5rem;width:100%;height:auto}
-.wave path{fill:none;stroke-width:2;stroke-linejoin:round}
-.clk{stroke:var(--muted)} .dat{stroke:var(--accent)}
-.wave text{fill:var(--muted);font:500 13px var(--body)}
-.draw{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s ease-out .3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-h2{font:700 1.75rem/1.2 var(--head);margin:0 0 1.25rem;letter-spacing:-.01em}
-h3{font:500 1.05rem/1.3 var(--head);margin:1.5rem 0 .6rem;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
-.chips li{border:1px solid var(--line);background:var(--panel);padding:.3rem .8rem;border-radius:999px;font-size:.95rem}
-.rows{display:grid;gap:.75rem}
-.row{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1rem 1.25rem;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.row b{font:500 1.1rem var(--head)}
-.row p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.98rem}
-.st{font-size:.9rem;white-space:nowrap}
-.st::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.45rem;background:currentColor}
-.done{color:var(--done)} .prog{color:var(--prog)} .plan{color:var(--plan)}
-.plan::before{background:none!important;border:2px solid currentColor}
-ul.plain{padding-left:1.2rem;margin:0}
-ul.plain li{margin:.35rem 0}
-.contact a{display:inline-block;margin:0 1.25rem .5rem 0}
-footer{padding:2.5rem 0 4rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+html,body{margin:0;min-height:100%;background:#000}
+body{color:var(--text);font:400 1.15rem/1.6 var(--body)}
+#wave{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 45%,rgba(0,0,0,0) 100%)}
+main{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem}
+.avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#000;
+  border:3px solid var(--sig);box-shadow:0 0 0 8px rgba(0,0,0,.85),0 0 40px rgba(79,209,255,.35);margin:0 0 1.75rem}
+h1{font:800 clamp(3.2rem,12vw,8rem)/.95 var(--head);letter-spacing:-.035em;margin:0 0 1.75rem}
+h1 span.ch{display:inline-block;text-align:center}
+.sub{margin:0;color:var(--text);font-weight:500;font-size:clamp(1.1rem,2.6vw,1.5rem)}
+.sub + .sub{color:var(--muted);font-weight:400;margin-top:.5rem}
+.tabs{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.75rem}
+.tab{font:600 1rem var(--head);text-decoration:none;padding:.9rem 1.8rem;border-radius:10px;
+  border:2px solid var(--sig);color:var(--sig);background:rgba(0,0,0,.6);
+  transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.tab.fill{background:var(--sig);color:#000}
+.tab:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(79,209,255,.35)}
+.tab:not(.fill):hover{background:var(--sig);color:#000}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
 </head>
 <body>
 
-<nav aria-label="Sections"><div class="wrap">
-  <a href="#about">About</a><a href="#skills">Skills</a><a href="#learning">Learning</a>
-  <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
-</div></nav>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="veil"></div>
 
-<header><div class="wrap">
-  <div class="id">
-    <!-- Replace YOUR-USERNAME with your GitHub username -->
-    <img class="avatar" src="https://github.com/aryasingh-dv.png?size=264" alt="Portrait of Arya Singh" width="132" height="132">
-    <div>
-      <h1>Arya Singh</h1>
-      <p class="tag">Electronics &amp; Communication engineer building digital design and verification skills.</p>
-    </div>
-  </div>
+<main>
+  <img class="avatar" src="avatar.jpg"
+       onerror="this.onerror=null;this.src='https://github.com/aryasingh_dv.png?size=300'"
+       alt="Portrait of Arya Singh" width="150" height="150">
+  <h1 id="name" aria-label="Arya Singh">Arya Singh</h1>
+  <p class="sub">Active learner of SystemVerilog and UVM</p>
+  <p class="sub">Aspiring Design Verification engineer or RTL Design engineer</p>
 
-  <div class="now">
-    <p>Right now I'm building projects in <strong>Verilog HDL</strong> with <strong>ModelSim</strong> and <strong>Quartus Prime</strong>, and learning <strong>SystemVerilog</strong> and <strong>UVM</strong>.</p>
-  </div>
-
-  <svg class="wave" viewBox="0 0 800 150" role="img" aria-label="Timing diagram of a clock and a data signal">
-    <path class="clk draw" d="M10 50 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40"/>
-    <path class="dat draw" d="M10 130 h80 v-30 h120 v30 h80 v-30 h40 v30 h160 v-30 h120 v30 h90"/>
-    <text x="10" y="12">clk</text><text x="10" y="146">data</text>
-  </svg>
-</div></header>
-
-<main class="wrap">
-
-<section id="about">
-  <h2>About</h2>
-  <p>I graduated in 2025 with a B.Tech in Electronics &amp; Communication Engineering from Manipal Institute of Technology, with a minor in VLSI Design. I'm working toward an entry-level role in RTL design or design verification in the semiconductor industry.</p>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <h3>Languages</h3>
-  <ul class="chips"><li>Verilog HDL</li><li>C++</li></ul>
-  <h3>Tools</h3>
-  <ul class="chips"><li>ModelSim</li><li>Quartus Prime</li><li>Linux commands</li><li>MobaXterm</li><li>LTSpice</li><li>Microwind</li><li>QualNet</li><li>Git &amp; GitHub</li></ul>
-  <h3>Digital &amp; VLSI</h3>
-  <ul class="chips"><li>Digital electronics</li><li>Combinational &amp; sequential logic</li><li>FSM design</li><li>Memories</li><li>Testbench development</li></ul>
-  <h3>IC design &amp; architecture</h3>
-  <ul class="chips"><li>CMOS design</li><li>Analog IC design</li><li>Computer architecture</li><li>Analog &amp; mixed signals</li></ul>
-</section>
-
-<section id="learning">
-  <h2>In development</h2>
-  <div class="rows">
-    <div class="row"><b>Verilog HDL</b><span class="st prog">Building projects</span><p>Writing RTL modules and testbenches, then simulating and debugging them.</p></div>
-    <div class="row"><b>SystemVerilog</b><span class="st prog">Learning</span><p>Classes, constrained randomization, interfaces, assertions and functional coverage.</p></div>
-    <div class="row"><b>UVM</b><span class="st prog">Learning</span><p>Agent, driver, monitor, sequencer, scoreboard and environment, through Maven Silicon's Advanced Digital Design &amp; Verification course.</p></div>
-    <div class="row"><b>Linux and scripting</b><span class="st prog">Learning</span><p>Command line workflows and running simulations on remote servers.</p></div>
-    <div class="row"><b>Python for automation</b><span class="st plan">Planned</span><p>Scripting regression runs and result checks.</p></div>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="rows">
-    <div class="row"><b>Verilog design, testbench and simulation</b><span class="st prog">Ongoing</span><p>Verilog modules with testbenches, simulated and analyzed in ModelSim and Quartus Prime on Linux.</p></div>
-    <div class="row"><b>Smart street lighting system (IoT)</b><span class="st done">Completed</span><p>Automated lighting with embedded controllers and sensors, tested and validated for reliable operation.</p></div>
-    <div class="row"><b>MANET network simulation</b><span class="st done">Completed</span><p>Simulated mobile ad hoc networks in QualNet and evaluated throughput, latency and packet delivery ratio.</p></div>
-    <div class="row"><b>Audio amplifier design</b><span class="st done">Completed</span><p>Designed and tested analog amplifier circuits, tuning gain, signal quality and output stability.</p></div>
-  </div>
-  <h3>Next on the list</h3>
-  <ul class="plain">
-    <li>Synchronous FIFO with a self-checking testbench</li>
-    <li>UART transmitter and receiver</li>
-    <li>APB slave verified in SystemVerilog with coverage and assertions</li>
-    <li>UVM environment for the APB slave</li>
-  </ul>
-  <p>Code is on <a href="https://github.com/aryasingh_dv">my GitHub</a> as I publish it.</p>
-</section>
-
-<section id="education">
-  <h2>Education and training</h2>
-  <ul class="plain">
-    <li><strong>B.Tech, Electronics &amp; Communication Engineering</strong>, Manipal Institute of Technology, 2021 to 2025. Minor in VLSI Design.</li>
-    <li>Advanced Digital Design &amp; Verification, Maven Silicon (in progress)</li>
-    <li>VLSI Design, Internshala</li>
-    <li>Embedded Systems &amp; IoT, IIT BHU Technex</li>
-  </ul>
-  <h3>Relevant coursework</h3>
-  <ul class="chips"><li>Digital Electronics</li><li>Computer Architecture</li><li>VLSI Design</li><li>Analog &amp; Mixed Signals</li><li>Digital System Design</li><li>Semiconductor Device Theory</li></ul>
-</section>
-
-<section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p>I'm open to entry-level RTL design and verification roles, and happy to talk with people working in the field.</p>
-  <a href="mailto:singh.arya0903@gmail.com">singh.arya0903@gmail.com</a>
-  <a href="https://linkedin.com/in/arya-singh-007922220">LinkedIn</a>
-  <a href="https://github.com/aryasingh_dv">GitHub</a>
-</section>
-
+  <nav class="tabs" aria-label="Links">
+    <a class="tab fill" href="Arya_Singh-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="tab" href="https://github.com/aryasingh_dv" target="_blank" rel="noopener">GitHub Portfolio</a>
+  </nav>
 </main>
 
-<footer><div class="wrap">Arya Singh, Mumbai, India</div></footer>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- scrolling timing diagram ---------- */
+  var cv = document.getElementById('wave'), ctx = cv.getContext('2d');
+  var W, H;
+  function size(){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (reduce) draw(0);
+  }
+  var HALF = 44, P = HALF * 2, SPEED = 38, HH = 12;
+  var SIG = '#4fd1ff', CLK = '#9aa1b0';
+  var HEX = '0123456789ABCDEF';
+  function mod(n){ return ((n % 16) + 16) % 16; }
+
+  function label(txt, y){
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.font = '12px ui-monospace,Menlo,Consolas,monospace';
+    var w = ctx.measureText(txt).width;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(8, y - 10, w + 14, 20);
+    ctx.fillStyle = '#7d8696';
+    ctx.fillText(txt, 15, y + 4);
+    ctx.restore();
+  }
+
+  function draw(ts){
+    var off = reduce ? 0 : (ts / 1000) * SPEED;
+    var first = Math.floor(off / P) - 1;
+    var last = first + Math.ceil(W / P) + 3;
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1.6;
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = .5;
+
+    // clock
+    var yc = H * .09, c, x;
+    ctx.strokeStyle = CLK; ctx.beginPath();
+    ctx.moveTo(first * P - off, yc + HH);
+    for (c = first; c <= last; c++){
+      x = c * P - off;
+      ctx.lineTo(x, yc + HH); ctx.lineTo(x, yc - HH);
+      ctx.lineTo(x + HALF, yc - HH); ctx.lineTo(x + HALF, yc + HH);
+      ctx.lineTo(x + P, yc + HH);
+    }
+    ctx.stroke();
+
+    // 4-bit counter bus with hex values
+    var yb = H * .2;
+    ctx.strokeStyle = SIG; ctx.fillStyle = SIG;
+    ctx.font = '600 13px ui-monospace,Menlo,Consolas,monospace';
+    ctx.textAlign = 'center';
+    for (c = first; c <= last; c++){
+      x = c * P - off;
+      ctx.beginPath();
+      ctx.moveTo(x + 6, yb); ctx.lineTo(x + 14, yb - HH); ctx.lineTo(x + P - 14, yb - HH);
+      ctx.lineTo(x + P - 6, yb); ctx.lineTo(x + P - 14, yb + HH); ctx.lineTo(x + 14, yb + HH);
+      ctx.closePath(); ctx.stroke();
+      ctx.fillText('4\u2019h' + HEX[mod(c)], x + P / 2, yb + 4);
+    }
+    ctx.textAlign = 'left';
+
+    // individual bits and a "done" pulse when count == 15
+    var bits = [
+      { y: H * .80, f: function(v){ return v & 1; } },
+      { y: H * .88, f: function(v){ return (v >> 2) & 1; } },
+      { y: H * .96, f: function(v){ return v === 15 ? 1 : 0; } }
+    ];
+    bits.forEach(function(b){
+      ctx.beginPath();
+      var prev = null;
+      for (c = first; c <= last; c++){
+        x = c * P - off;
+        var lvl = b.f(mod(c)) ? b.y - HH : b.y + HH;
+        if (prev === null) ctx.moveTo(x, lvl);
+        else { ctx.lineTo(x, prev); ctx.lineTo(x, lvl); }
+        ctx.lineTo(x + P, lvl);
+        prev = lvl;
+      }
+      ctx.stroke();
+    });
+
+    // signal names
+    label('clk', yc);
+    label('count[3:0]', yb);
+    label('count[0]', bits[0].y);
+    label('count[2]', bits[1].y);
+    label('done', bits[2].y);
+
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  size();
+  addEventListener('resize', size);
+  if (reduce) draw(0); else requestAnimationFrame(draw);
+
+  /* ---------- name resolves from X to letters ---------- */
+  var h = document.getElementById('name');
+  var text = h.textContent;
+  if (reduce || !document.fonts) return;
+
+  document.fonts.ready.then(function(){
+    var chars = text.split('');
+    h.textContent = '';
+    var spans = chars.map(function(ch){
+      var s = document.createElement('span');
+      s.className = 'ch'; s.textContent = ch;
+      h.appendChild(s);
+      return s;
+    });
+    var widths = spans.map(function(s){ return s.getBoundingClientRect().width; });
+    spans.forEach(function(s, i){
+      if (chars[i] !== ' ') { s.style.width = widths[i] + 'px'; s.setAttribute('aria-hidden', 'true'); }
+    });
+    var pool = '01xz', start = performance.now();
+    var timer = setInterval(function(){
+      var t = performance.now() - start, done = true;
+      spans.forEach(function(s, i){
+        if (chars[i] === ' ') return;
+        var settle = 500 + i * 120;
+        if (t >= settle) s.textContent = chars[i];
+        else { done = false; s.textContent = t < 250 ? 'X' : pool[Math.floor(Math.random() * 4)]; }
+      });
+      if (done){
+        clearInterval(timer);
+        spans.forEach(function(s){ s.style.width = ''; });
+      }
+    }, 70);
+  });
+})();
+</script>
 </body>
 </html>
