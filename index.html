@@ -1,24 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Portfolio</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 700px; margin: 50px auto; padding: 20px; line-height: 1.6; }
-    h1 { color: #2c3e50; }
-    .project { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Singh | Digital Design & Verification</title>
+<meta name="description" content="ECE graduate building Verilog HDL projects and learning SystemVerilog and UVM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#0a0a0a; --line:#26262b; --text:#ececf0; --muted:#9a9aa6;
+  --accent:#ffb547; --done:#6fd6a0; --prog:#ffb547; --plan:#7aa7ff;
+  --head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
+nav{position:sticky;top:0;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:1.5rem;padding-top:.9rem;padding-bottom:.9rem;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:.95rem}
+nav a:hover{color:var(--text)}
+header{padding:4.5rem 0 2.5rem}
+.id{display:flex;gap:1.75rem;align-items:center;flex-wrap:wrap}
+.avatar{width:132px;height:132px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);object-fit:cover}
+h1{font:700 clamp(2.4rem,7vw,3.8rem)/1.05 var(--head);margin:0 0 .5rem;letter-spacing:-.02em}
+.tag{color:var(--muted);margin:0;max-width:34ch}
+.now{margin:2rem 0 0;padding:1rem 1.25rem;border-left:3px solid var(--accent);background:var(--panel)}
+.now p{margin:0}
+.wave{margin-top:2.5rem;width:100%;height:auto}
+.wave path{fill:none;stroke-width:2;stroke-linejoin:round}
+.clk{stroke:var(--muted)} .dat{stroke:var(--accent)}
+.wave text{fill:var(--muted);font:500 13px var(--body)}
+.draw{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:700 1.75rem/1.2 var(--head);margin:0 0 1.25rem;letter-spacing:-.01em}
+h3{font:500 1.05rem/1.3 var(--head);margin:1.5rem 0 .6rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--panel);padding:.3rem .8rem;border-radius:999px;font-size:.95rem}
+.rows{display:grid;gap:.75rem}
+.row{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1rem 1.25rem;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.row b{font:500 1.1rem var(--head)}
+.row p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.98rem}
+.st{font-size:.9rem;white-space:nowrap}
+.st::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.45rem;background:currentColor}
+.done{color:var(--done)} .prog{color:var(--prog)} .plan{color:var(--plan)}
+.plan::before{background:none!important;border:2px solid currentColor}
+ul.plain{padding-left:1.2rem;margin:0}
+ul.plain li{margin:.35rem 0}
+.contact a{display:inline-block;margin:0 1.25rem .5rem 0}
+footer{padding:2.5rem 0 4rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <h1>Hi, I'm [Arya Singh]</h1>
-  <p>Welcome to my portfolio! I am learning to build projects using SystemVerilog and UVM.</p>
 
-  <h2>My Projects</h2>
-  <div class="project">
-    <h3>Project 1: [Verilog HDL]</h3>
-    <p>This project is all about creating verilog code and its testbenches using tools like ModelSim and Quartus Prime.</p>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#learning">Learning</a>
+  <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="id">
+    <!-- Replace YOUR-USERNAME with your GitHub username -->
+    <img class="avatar" src="https://github.com/aryasingh_dv.png?size=264" alt="Portrait of Arya Singh" width="132" height="132">
+    <div>
+      <h1>Arya Singh</h1>
+      <p class="tag">Electronics &amp; Communication engineer building digital design and verification skills.</p>
+    </div>
   </div>
 
+  <div class="now">
+    <p>Right now I'm building projects in <strong>Verilog HDL</strong> with <strong>ModelSim</strong> and <strong>Quartus Prime</strong>, and learning <strong>SystemVerilog</strong> and <strong>UVM</strong>.</p>
+  </div>
+
+  <svg class="wave" viewBox="0 0 800 150" role="img" aria-label="Timing diagram of a clock and a data signal">
+    <path class="clk draw" d="M10 50 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40 v30 h40 v-30 h40"/>
+    <path class="dat draw" d="M10 130 h80 v-30 h120 v30 h80 v-30 h40 v30 h160 v-30 h120 v30 h90"/>
+    <text x="10" y="12">clk</text><text x="10" y="146">data</text>
+  </svg>
+</div></header>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>About</h2>
+  <p>I graduated in 2025 with a B.Tech in Electronics &amp; Communication Engineering from Manipal Institute of Technology, with a minor in VLSI Design. I'm working toward an entry-level role in RTL design or design verification in the semiconductor industry, and I'm preparing for a master's in VLSI for Fall 2028.</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <h3>Languages</h3>
+  <ul class="chips"><li>Verilog HDL</li><li>C++</li></ul>
+  <h3>Tools</h3>
+  <ul class="chips"><li>ModelSim</li><li>Quartus Prime</li><li>Linux commands</li><li>MobaXterm</li><li>LTSpice</li><li>Microwind</li><li>QualNet</li><li>Git &amp; GitHub</li></ul>
+  <h3>Digital &amp; VLSI</h3>
+  <ul class="chips"><li>Digital electronics</li><li>Combinational &amp; sequential logic</li><li>FSM design</li><li>Memories</li><li>Testbench development</li></ul>
+  <h3>IC design &amp; architecture</h3>
+  <ul class="chips"><li>CMOS design</li><li>Analog IC design</li><li>Computer architecture</li><li>Analog &amp; mixed signals</li></ul>
+</section>
+
+<section id="learning">
+  <h2>In development</h2>
+  <div class="rows">
+    <div class="row"><b>Verilog HDL</b><span class="st prog">Building projects</span><p>Writing RTL modules and testbenches, then simulating and debugging them.</p></div>
+    <div class="row"><b>SystemVerilog</b><span class="st prog">Learning</span><p>Classes, constrained randomization, interfaces, assertions and functional coverage.</p></div>
+    <div class="row"><b>UVM</b><span class="st prog">Learning</span><p>Agent, driver, monitor, sequencer, scoreboard and environment, through Maven Silicon's Advanced Digital Design &amp; Verification course.</p></div>
+    <div class="row"><b>Linux and scripting</b><span class="st prog">Learning</span><p>Command line workflows and running simulations on remote servers.</p></div>
+    <div class="row"><b>Python for automation</b><span class="st plan">Planned</span><p>Scripting regression runs and result checks.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="rows">
+    <div class="row"><b>Verilog design, testbench and simulation</b><span class="st prog">Ongoing</span><p>Verilog modules with testbenches, simulated and analyzed in ModelSim and Quartus Prime on Linux.</p></div>
+    <div class="row"><b>Smart street lighting system (IoT)</b><span class="st done">Completed</span><p>Automated lighting with embedded controllers and sensors, tested and validated for reliable operation.</p></div>
+    <div class="row"><b>MANET network simulation</b><span class="st done">Completed</span><p>Simulated mobile ad hoc networks in QualNet and evaluated throughput, latency and packet delivery ratio.</p></div>
+    <div class="row"><b>Audio amplifier design</b><span class="st done">Completed</span><p>Designed and tested analog amplifier circuits, tuning gain, signal quality and output stability.</p></div>
+  </div>
+  <h3>Next on the list</h3>
+  <ul class="plain">
+    <li>Synchronous FIFO with a self-checking testbench</li>
+    <li>UART transmitter and receiver</li>
+    <li>APB slave verified in SystemVerilog with coverage and assertions</li>
+    <li>UVM environment for the APB slave</li>
+  </ul>
+  <p>Code is on <a href="https://github.com/aryasingh_dv">my GitHub</a> as I publish it.</p>
+</section>
+
+<section id="education">
+  <h2>Education and training</h2>
+  <ul class="plain">
+    <li><strong>B.Tech, Electronics &amp; Communication Engineering</strong>, Manipal Institute of Technology, 2021 to 2025. Minor in VLSI Design.</li>
+    <li>Advanced Digital Design &amp; Verification, Maven Silicon (in progress)</li>
+    <li>VLSI Design, Internshala</li>
+    <li>Embedded Systems &amp; IoT, IIT BHU Technex</li>
+  </ul>
+  <h3>Relevant coursework</h3>
+  <ul class="chips"><li>Digital Electronics</li><li>Computer Architecture</li><li>VLSI Design</li><li>Analog &amp; Mixed Signals</li><li>Digital System Design</li><li>Semiconductor Device Theory</li></ul>
+</section>
+
+<section id="contact" class="contact">
   <h2>Contact</h2>
-  <p>Email: singh.arya0903@gmail.com</p>
+  <p>I'm open to entry-level RTL design and verification roles, and happy to talk with people working in the field.</p>
+  <a href="mailto:singh.arya0903@gmail.com">singh.arya0903@gmail.com</a>
+  <a href="https://linkedin.com/in/arya-singh-007922220">LinkedIn</a>
+  <a href="https://github.com/aryasingh_dv">GitHub</a>
+</section>
+
+</main>
+
+<footer><div class="wrap">Arya Singh, Mumbai, India</div></footer>
+
 </body>
 </html>
